@@ -1,6 +1,6 @@
 git branch -D deploy
 git checkout -b deploy
-npm run build
+pnpm build
 mv dist/index.html .
 cp -R dist/assets/* ./assets/
 git add index.html

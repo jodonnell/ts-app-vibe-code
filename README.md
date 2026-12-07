@@ -1,15 +1,15 @@
 # Setup
 
-Node baseline: `24` via `.nvmrc` (minimum supported is `24`).
-
-Install note: this repo is pinned to the latest Vite 8 / ESLint 10 stack. `eslint-plugin-react-hooks` has not fully caught up to ESLint 10 peer metadata yet, so `.npmrc` enables `legacy-peer-deps` for installs.
+Node baseline: `24` via `.nvmrc` (minimum supported is `24`). Package manager: pnpm (pinned via `packageManager` in `package.json`).
 
 ```
-npm run dev -> http://localhost:5173/
-npm run test
-npm run lint
-npm run format:write
-npm run deploy -> setup pages on deploy branch
+corepack enable pnpm   # one-time, installs the pinned pnpm
+pnpm install
+pnpm dev -> http://localhost:5173/
+pnpm test
+pnpm lint
+pnpm format:write
+pnpm run deploy -> setup pages on deploy branch
 ```
 
 browser use mcp server
