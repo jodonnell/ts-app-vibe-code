@@ -12,18 +12,33 @@ pnpm format:write
 pnpm run deploy -> setup pages on deploy branch
 ```
 
-browser use mcp server
+# AI agent setup
+
+## Claude Code
+
+Project instructions live in `CLAUDE.md` (picked up automatically).
+
+Browser use MCP server (lets Claude open the dev server and check the game):
 
 ```
-npm install -g @playwright/mcp
+claude mcp add playwright -- npx @playwright/mcp@latest
+```
+
+## Codex
+
+Browser use MCP server:
+
+```
 codex mcp add playwright npx "@playwright/mcp@latest"
 ```
+
+Docker sandbox (note: requires a `Dockerfile`, which is not checked in):
 
 ```
 brew install --cask docker
 open -a Docker
 docker build -t codex-sandbox .
-docker run --rm -it --privileged -v "$PWD":/workspace -w /workspace  -p 3000:3000   -e PUBLIC_URL=http://localhost:3000   -e NEXTAUTH_URL=http://localhost:3000  -e OAUTH_REDIRECT_URI=http://localhost:3000/oauth/callback   -v ~/.codex/auth.json:/root/.codex/auth.json:ro codex-sandbox
+docker run --rm -it --privileged -v "$PWD":/workspace -w /workspace -p 5173:5173 -v ~/.codex/auth.json:/root/.codex/auth.json:ro codex-sandbox
 codex --sandbox danger-full-access --ask-for-approval never
 ```
 
